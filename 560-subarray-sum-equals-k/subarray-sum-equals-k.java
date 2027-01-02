@@ -1,20 +1,30 @@
+
+import java.util.HashMap;
+
 class Solution {
     public int subarraySum(int[] nums, int k) {
 
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        map.put(0, 1);
+
+        int currentSum = 0;
         int count = 0;
 
-        for (int i = 0; i < nums.length; i++) {
+        for (int num : nums) {
 
-            int sum = 0;
+            currentSum += num;
 
-            for (int j = i; j < nums.length; j++) {
+            int requiredSum = currentSum - k;
 
-                sum += nums[j];
-
-                if (sum == k) {
-                    count++;
-                }
+            if (map.containsKey(requiredSum)) {
+                count += map.get(requiredSum);
             }
+
+            map.put(
+                currentSum,
+                map.getOrDefault(currentSum, 0) + 1
+            );
         }
 
         return count;
